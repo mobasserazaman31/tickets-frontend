@@ -1,4 +1,3 @@
-import './App.css'
 import { Outlet, useNavigation } from 'react-router'
 import Navbar from './components/Navbar'
 
