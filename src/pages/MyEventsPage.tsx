@@ -5,7 +5,7 @@ import { formatDate } from "../utils/formatDate";
 export default function MyEventsPage() {
 
     const { content, number, totalPages } = useLoaderData<typeof eventsLoader>();
-    
+
     return (
         <section className="events my-events container">
             <h1>My Events</h1>
@@ -43,18 +43,20 @@ export default function MyEventsPage() {
                                         ))}
                                     </ul>
                                 )}
-                                {(totalPages > 1 || number > 0) && (
-                                    <nav className="pagination" aria-label="My event pages">
-                                        {number > 0 && <Link to={`?page=${number - 1}`}>Previous</Link>}
-                                        <span>{totalPages > 0 ? `Page ${number + 1} of ${totalPages}` : `Page ${number + 1}`}</span>
-                                        {number + 1 < totalPages && <Link to={`?page=${number + 1}`}>Next</Link>}
-                                    </nav>
-                                )}
+
                             </section>
                         </li>
                     ))}
                 </ul>
             )}
+            {(totalPages > 1 || number > 0) && (
+                <nav className="pagination" aria-label="My event pages">
+                    {number > 0 && <Link to={`?page=${number - 1}`}>Previous</Link>}
+                    <span>{totalPages > 0 ? `Page ${number + 1} of ${totalPages}` : `Page ${number + 1}`}</span>
+                    {number + 1 < totalPages && <Link to={`?page=${number + 1}`}>Next</Link>}
+                </nav>
+            )}
+            <Link style={{marginTop: '1rem'}} className="button button-secondary" to="/">Back to Home</Link>
         </section>
     );
 }

@@ -4,15 +4,16 @@ main { flex: 1; }
 .site-header, .footer { border-bottom: 1px solid #e5e7eb; }
 .nav { min-height: 64px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
 .brand { font-weight: 700; font-size: 20px; text-decoration: none; }
-.nav-actions { display: flex; align-items: center; gap: 16px; }
+.nav-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 12px; min-width: 0; overflow-wrap: anywhere; }
 .nav-link { text-decoration: none; }
 .nav-link:hover { text-decoration: underline; }
-.button, .nav-signin { display: inline-block; padding: 10px 16px; border: 1px solid #2563eb; border-radius: 4px; text-decoration: none; }
+.button, .nav-signin { display: inline-block; padding: 10px 16px; border: 1px solid #2563eb; border-radius: 4px; font: inherit; text-align: center; text-decoration: none; }
 .button-primary { background: #2563eb; color: #fff; }
 .button-primary:hover:not(:disabled) { background: #1d4ed8; }
 .button-secondary, .nav-signin { background: #fff; color: #1d4ed8; }
 .button-secondary:hover, .nav-signin:hover:not(:disabled) { background: #eff6ff; }
 .notice { padding: 12px 16px; background: #fff4d6; color: #533c00; text-align: center; }
+.page-status { padding-top: 24px; padding-bottom: 24px; }
 .hero, .placeholder { padding-top: 80px; padding-bottom: 80px; }
 .hero h1, .placeholder h1 { margin: 0 0 12px; font-size: 2rem; line-height: 1.2; }
 .hero p, .placeholder p { margin: 0; color: #4b5563; }
@@ -25,12 +26,10 @@ main { flex: 1; }
 .placeholder .button { margin-top: 24px; }
 .events { padding-top: 48px; padding-bottom: 48px; }
 .events h1 { margin: 0 0 24px; font-size: 2rem; }
-.events-list { list-style: none; padding: 0; margin: 0; }
-.event { padding: 16px 0; border-bottom: 1px solid #e5e7eb; }
+.events-list { display: grid; gap: 16px; list-style: none; padding: 0; margin: 0; }
+.event { padding: 20px; border: 1px solid #e5e7eb; border-radius: 4px; overflow-wrap: anywhere; }
 .event h2 { font-size: 1.2rem; margin: 0 0 8px; }
 .event p { margin: 4px 0; color: #4b5563; }
-.my-events .events-list { display: grid; gap: 16px; }
-.my-events .event { padding: 20px; border: 1px solid #e5e7eb; border-radius: 4px; overflow-wrap: anywhere; }
 .my-events .ticket-types { margin-top: 20px; }
 .my-events .ticket-types h3 { margin: 0 0 12px; font-size: 1rem; }
 .pagination { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 24px; }
@@ -41,13 +40,16 @@ main { flex: 1; }
 .create-event-form label { display: grid; gap: 6px; }
 .create-event-form input, .create-event-form select { width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid #d1d5db; border-radius: 4px; font: inherit; }
 .create-event-form fieldset { display: grid; gap: 16px; min-width: 0; padding: 16px; border: 1px solid #d1d5db; border-radius: 4px; }
-.create-event-form .button { justify-self: start; cursor: pointer; }
+.create-event-form legend { font-weight: 600; }
+.create-event-form .button { justify-self: start; }
+.create-event-form [role="alert"] { margin: 0; color: #991b1b; }
 .ticket-types { margin-top: 32px; }
 .ticket-types h2 { font-size: 1.25rem; margin: 0 0 12px; }
 .ticket-types-list { display: grid; gap: 12px; list-style: none; margin: 0; padding: 0; }
 .ticket-type { padding: 16px; border: 1px solid #e5e7eb; border-radius: 4px; }
 .ticket-type p { margin: 0; }
 .ticket-type p + p { margin-top: 6px; }
+.ticket-type .button { margin-top: 12px; }
 .tickets { padding-top: 48px; padding-bottom: 48px; }
 .tickets h1 { margin: 0 0 24px; font-size: 2rem; }
 .tickets-home { margin-top: 24px; }
@@ -71,4 +73,5 @@ main { flex: 1; }
   .nav { flex-wrap: wrap; padding: 12px 0; }
   .nav-actions { gap: 12px; }
   .hero, .placeholder { padding-top: 48px; padding-bottom: 48px; }
+  .event, .ticket-details-card { padding: 16px; }
 }

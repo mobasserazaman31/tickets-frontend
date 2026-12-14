@@ -30,8 +30,7 @@ export type TicketDetails = {
 };
 
 export async function purchaseTicket(ticketTypeId: string): Promise<void> {
-    const response = await apiClient.post(`/api/v1/ticket-types/${encodeURIComponent(ticketTypeId)}/purchase`);
-    return response.data;
+    await apiClient.post(`/api/v1/ticket-types/${encodeURIComponent(ticketTypeId)}/purchase`);
 }
 
 export async function getMyTickets(page: number, size: number): Promise<TicketsPage> {

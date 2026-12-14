@@ -3,15 +3,28 @@ import { useState } from 'react';
 import type { PublishedEvent } from '../api/publishedEvent'
 import { formatDate } from '../utils/formatDate'
 import { purchaseTicket } from '../api/ticket';
+import { isAxiosError } from 'axios';
 
 export default function PublishedEventPage() {
   const event = useLoaderData() as PublishedEvent;
   const [purchaseStatus, setPurchaseStatus] = useState(false);
+  const [purchaseError, setPurchaseError] = useState<string | null>(null);
 
   const handleTicketPurchase = async (ticketTypeId: string) => {
-     const result = await purchaseTicket(ticketTypeId);
-     setPurchaseStatus(true);
-     console.log('Ticket purchased successfully', result);
+    try {
+      const result = await purchaseTicket(ticketTypeId);
+      setPurchaseStatus(true);
+      console.log('Ticket purchased successfully', result);
+    } catch (error) {
+      if(isAxiosError(error)) {
+        console.log('Error purchasing ticket', error.response?.data?.error);
+        setPurchaseError(error.response?.data?.error);
+
+      }else {
+        console.error('Error purchasing ticket', error);
+        setPurchaseError('An unexpected error occurred.');
+      }
+    }
   }
 
   if(purchaseStatus) {
@@ -47,6 +60,7 @@ export default function PublishedEventPage() {
           </ul>
         </section>
       )}
+      {purchaseError && <p className="error">{purchaseError}</p>}
       <Link className="button button-secondary" to="/events">Back</Link>
     </section>
   )

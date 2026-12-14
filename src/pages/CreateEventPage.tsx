@@ -1,8 +1,10 @@
 import { useRef, useState } from 'react'
 import { Form, Link, useActionData, useNavigation } from 'react-router'
 import type { createEventAction } from '../api/event'
+import { useAuthContext } from '../auth/AuthContext'
 
 export default function CreateEventPage() {
+  const { user, isAuthenticated, isLoading, login } = useAuthContext();
   const [ticketTypes, setTicketTypes] = useState([0])
   const nextTicketTypeId = useRef(1)
   const actionData = useActionData<typeof createEventAction>()
@@ -16,6 +18,19 @@ export default function CreateEventPage() {
 
   function removeTicketType(id: number) {
     setTicketTypes(current => current.filter(ticketTypeId => ticketTypeId !== id))
+  }
+
+  if (isLoading) {
+    return <p>Loading...</p>
+  }
+  if (!isAuthenticated) {
+    return (
+      <section className="create-event container">
+        <p>You must be logged in to create an event.</p>
+        <button className="button button-primary" onClick={login}>Sign in</button>
+        <Link className="button button-secondary" to="/">Back to Home</Link>
+      </section>
+    )
   }
 
   if (actionData && !('error' in actionData)) {
@@ -98,9 +113,9 @@ export default function CreateEventPage() {
           {isSubmitting ? 'Creating event...' : 'Create Event'}
         </button>
       </Form>
+      <Link style={{marginTop: '1rem'}} className="button button-secondary" to="/">Back to Home</Link>
     </section>
   )
-
+}
 
   
-}
