@@ -7,12 +7,12 @@ export default function Navbar() {
   const { user, isAuthenticated, isLoading, login, logout } = useAuthContext();
 
   return (
-    <header className="site-header">
-      <nav className="nav container" aria-label="Main navigation">
-        <Link className="brand" to="/" aria-label="Gather home">
+    <header >
+      <nav style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', backgroundColor: 'var(--primary-color)', padding: '1rem', marginBottom: '1rem'}}  aria-label="Main navigation">
+        <Link style={{ display: 'inline-block', textDecoration: 'none', color: 'inherit' }} to="/" aria-label="Gather home">
           Gather
         </Link>
-        <div className="nav-actions">
+        <div >
           {isAuthenticated ? (
             <>
               <span> {user?.email ?? user?.id} </span>

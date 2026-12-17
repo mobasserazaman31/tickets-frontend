@@ -6,15 +6,15 @@ export default function PublishedEventsPage() {
   const {content, number, totalPages} = useLoaderData() as PublishedEventsPage;
 
   return (
-    <section className="events container">
-      <h1>Published events</h1>
+    <section style={{ margin: '1rem' }}>
+      <h3 style={{ marginBottom: '2rem' }}>Published events</h3>
       {content.length === 0 && totalPages === 0 ? (
         <p>There are currently no published events.</p>
       ) : (
-        <ul className="events-list">
+        <ul style={{ listStyle: 'none', padding: 0 }}>
           {content.map(event => (
-            <li className="event" key={event.id}>
-              <h2><Link to={`/events/${encodeURIComponent(event.id)}`}>{event.name}</Link></h2>
+            <li key={event.id} style={{ borderBottom: '1px solid #ccc', paddingBottom: '1rem'}}>
+              <h4><Link style={{textDecoration: 'none'}} to={`/events/${encodeURIComponent(event.id)}`}>{event.name}</Link></h4>
               <p>{event.venue}</p>
               <p>
                 <time dateTime={event.start}>{formatDate(event.start, event.timeZone)}</time>
@@ -27,13 +27,13 @@ export default function PublishedEventsPage() {
         </ul>
       )}
       {(totalPages > 1 || number > 0) && (
-        <nav className="pagination" aria-label="Event pages">
+        <nav aria-label="Event pages">
           {number > 0 && <Link to={`?page=${number - 1}`}>Previous</Link>}
-          <span>{totalPages > 0 ? `Page ${number + 1} of ${totalPages}` : `Page ${number + 1}`}</span>
+          <span style={{ marginLeft: '1rem', marginRight: '1rem' }}>{totalPages > 0 ? `Page ${number + 1} of ${totalPages}` : `Page ${number + 1}`}</span>
           {number + 1 < totalPages && <Link to={`?page=${number + 1}`}>Next</Link>}
         </nav>
       )}
-      <Link className="button button-secondary" to="/">Back to home</Link>
+      <Link style={{ display: 'inline-block', marginTop: '1rem' }} to="/">Back to home</Link>
     </section>
   )
 }

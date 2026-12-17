@@ -1,4 +1,4 @@
-import { ButtonLink } from '../components/Button.tsx'
+import { Link } from 'react-router'
 
 export default function LandingPage() {
   return (
@@ -6,8 +6,8 @@ export default function LandingPage() {
       <h1>Find your next event</h1>
       <p>Discover events or bring people together by creating your own.</p>
       <div className="hero-actions">
-        <ButtonLink variant="primary" href="/events">Browse events</ButtonLink>
-        <ButtonLink variant="secondary" href="/create-event">Create an event</ButtonLink>
+        <Link style={{ marginRight: '1rem' }} to="/events">Browse events</Link>
+        <Link to="/create-event">Create an event</Link>
       </div>
     </section>
   )

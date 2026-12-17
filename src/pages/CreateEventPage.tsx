@@ -2,6 +2,9 @@ import { useRef, useState } from 'react'
 import { Form, Link, useActionData, useNavigation } from 'react-router'
 import type { createEventAction } from '../api/event'
 import { useAuthContext } from '../auth/AuthContext'
+import Stack from '@mui/material/Stack';
+import Item from '@mui/material/ListItem';
+import Button from '@mui/material/Button';
 
 export default function CreateEventPage() {
   const { user, isAuthenticated, isLoading, login } = useAuthContext();
@@ -25,44 +28,45 @@ export default function CreateEventPage() {
   }
   if (!isAuthenticated) {
     return (
-      <section className="create-event container">
-        <p>You must be logged in to create an event.</p>
-        <button className="button button-primary" onClick={login}>Sign in</button>
-        <Link className="button button-secondary" to="/">Back to Home</Link>
+      <section>
+        <h3>You must be logged in to create an event.</h3>
+        <button style={{ marginRight: '1rem' }} onClick={login}>
+          Sign in
+        </button>
+        <Link to="/">Back to Home</Link>
       </section>
     )
   }
 
   if (actionData && !('error' in actionData)) {
     return (
-      <section className="create-event container">
-        <h1>Event created</h1>
-        <p>{actionData.name} was created successfully.</p>
-        <Link className="button button-secondary" to="/my-events">My Events</Link>
+      <section style={{margin: '1rem'}}>
+        <h3>{actionData.name} was created successfully.</h3>
+        <Link to="/my-events">Go to My Events</Link>
       </section>
     )
   }
 
   return (
-    <section className="create-event container">
-      <h1>Create Event</h1>
-      <Form className="create-event-form" method="post">
+    <section style={{margin: '1rem'}}>
+      <h3>Create Event</h3>
+      <Form  style={{ display: 'flex', flexDirection: 'column', gap: '1rem', width: 'fit-content' }} method="post">
         {actionData && 'error' in actionData && <p role="alert">{actionData.error}</p>}
         <label>
           Event Name:
-          <input type="text" name="name" required />
+          <input style = {{ marginLeft: '1rem' }} type="text" name="name" required />
         </label>
         <label>
           Start Date:
-          <input type="datetime-local" name="start" required />
+          <input style = {{ marginLeft: '1rem' }} type="datetime-local" name="start" required />
         </label>
         <label>
           End Date:
-          <input type="datetime-local" name="end" required />
+          <input style = {{ marginLeft: '1rem' }} type="datetime-local" name="end" required />
         </label>
         <label>
           Time Zone:
-          <select name="timeZone" defaultValue="" required>
+          <select style = {{ marginLeft: '1rem' }} name="timeZone" defaultValue="" required>
             <option value="" disabled>Select a time zone</option>
             <option value="America/St_Johns">Newfoundland (St. John's)</option>
             <option value="America/Halifax">Atlantic (Halifax)</option>
@@ -76,30 +80,22 @@ export default function CreateEventPage() {
         </label>
         <label>
           Venue:
-          <input type="text" name="venue" required />
-        </label>
-        <label>
-          Status:
-          <select name="status" defaultValue="" required>
-            <option value="" disabled>Select a status</option>
-            <option value="DRAFT">Draft</option>
-            <option value="PUBLISHED">Published</option>
-          </select>
+          <input style = {{ marginLeft: '1rem' }} type="text" name="venue" required />
         </label>
         {ticketTypes.map((id, index) => (
-          <fieldset key={id}>
+          <fieldset style={{ display: 'flex', flexDirection: 'column', gap: '1rem', margin: '1rem 0' }} key={id}>
             <legend>Ticket Type - {index + 1}</legend>
             <label>
               Name:
-              <input type="text" name="ticketTypeName" required />
+              <input style = {{ marginLeft: '1rem' }} type="text" name="ticketTypeName" required />
             </label>
             <label>
               Price:
-              <input type="number" name="ticketTypePrice" step="any" required />
+              <input style = {{ marginLeft: '1rem' }} type="number" name="ticketTypePrice" step="any" required />
             </label>
             <label>
               Quantity:
-              <input type="number" name="ticketTypeTotalAvailable" required />
+              <input style = {{ marginLeft: '1rem' }} type="number" name="ticketTypeTotalAvailable" required />
             </label>
             {ticketTypes.length > 1 && (
               <button className="button button-secondary" type="button" onClick={() => removeTicketType(id)}>
@@ -108,14 +104,14 @@ export default function CreateEventPage() {
             )}
           </fieldset>
         ))}
-        <button className="button button-secondary" type="button" onClick={addTicketType}>Add ticket type</button>
-        <button className="button button-primary" type="submit" disabled={isSubmitting}>
+        <button style={{ width: '150px' }} type="button" onClick={addTicketType}>Add ticket type</button>
+        <button style={{ width: '150px' }} type="submit" disabled={isSubmitting}>
           {isSubmitting ? 'Creating event...' : 'Create Event'}
         </button>
       </Form>
-      <Link style={{marginTop: '1rem'}} className="button button-secondary" to="/">Back to Home</Link>
+      <Link style={{ display: 'inline-block', marginTop: '1rem' }} className="button button-secondary" to="/">Back to Home</Link>
     </section>
   )
 }
 
-  
+

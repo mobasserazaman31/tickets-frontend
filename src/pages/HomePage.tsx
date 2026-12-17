@@ -1,21 +1,32 @@
 import { useAuthContext } from '../auth/AuthContext'
-import { dashboards } from '../auth/dashboardRoles'
 import { Link } from 'react-router'
 import LandingPage from './LandingPage'
 
 export default function HomePage() {
-  const { user, isLoading, isAuthenticated } = useAuthContext()
+  const { isLoading, isAuthenticated } = useAuthContext()
 
   if (isLoading) return <p className="container page-status">Checking sign-in...</p>
   if (!isAuthenticated) return <LandingPage />
 
+  const LinkStyle = {
+    textDecoration: 'none',
+    marginBottom: '1rem',
+    color: 'black',
+  }
+
+  const buttonStyle = {
+    marginBottom: '1rem',
+    width: '150px'
+
+  }
+
   return (
-    <section className="organizer-dashboard container">
-      <nav className="dashboard-links" aria-label="Main pages">
-        <Link to="/events" className="button button-secondary">Browse Events</Link>
-        <Link to="/create-event" className="button button-secondary">Create Event</Link>
-        <Link to="/my-events" className="button button-secondary">My Events</Link>
-        <Link to="/my-tickets" className="button button-secondary">My Tickets</Link>
+    <section >
+      <nav style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', }} aria-label="Main pages">
+        <button style={buttonStyle}><Link style={LinkStyle} to="/events">Browse Events</Link></button>
+        <button style={buttonStyle}><Link style={LinkStyle} to="/create-event">Create Event</Link></button>
+        <button style={buttonStyle}><Link style={LinkStyle} to="/my-events">My Events</Link></button>
+        <button style={buttonStyle}><Link style={LinkStyle} to="/my-tickets">My Tickets</Link></button>
       </nav>
     </section>
   )

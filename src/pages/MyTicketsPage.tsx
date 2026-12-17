@@ -1,21 +1,19 @@
 import { Link, useLoaderData } from "react-router";
 import type { TicketsPage } from "../api/ticket";
-import { dashboards } from "../auth/dashboardRoles";
 
 export default function MyTicketsPage() {
 
     const { content, totalPages, number } = useLoaderData() as TicketsPage;
     return (
-        <section className="tickets container">
-            <h1>My Tickets</h1>
+        <section style={{margin: '1rem'}}>
+            <h3>My Tickets</h3>
             {content.length === 0 && <p>You currently have no tickets.</p>}
-            <ul className="tickets-list">
+            <ul style={{ listStyle: 'none', display: 'flex', gap: '1rem'}}>
                 {content.map(ticket => (
-                    <li className="ticket-card" key={ticket.id}>
-                        <h2><Link to={`/my-tickets/${encodeURIComponent(ticket.id)}`}>{ticket.ticketType.eventName}</Link></h2>
-                        <p>Type: {ticket.ticketType.name}</p>
-                        <p>Price: {ticket.ticketType.price}</p>
-                        <p>Status: {ticket.status}</p>
+                    <li style={{ border: '1px solid #ccc', padding: '1rem', width: '200px' }} key={ticket.id}>
+                        <h4><Link style={{textDecoration: 'none'}} to={`/my-tickets/${encodeURIComponent(ticket.id)}`}>{ticket.ticketType.eventName}</Link></h4>
+                        <p>{ticket.ticketType.name}</p>
+                        <p>{ticket.status}</p>
                     </li>
                 ))}
             </ul>

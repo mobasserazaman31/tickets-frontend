@@ -1,0 +1,9 @@
+:root {
+  --primary-color: #f8f8f8;
+  --secondary-color: #ccc;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}

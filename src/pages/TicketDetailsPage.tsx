@@ -27,26 +27,21 @@ function TicketDetails({ ticket, qrCode }: NonNullable<Awaited<ReturnType<typeof
     }, [qrCode]);
 
     return (
-        <section className="ticket-details container">
-            <h1>Ticket Details</h1>
-            <div className="ticket-details-card">
-                <dl className="ticket-details-list">
-                    <div><dt>Event</dt><dd>{ticket.eventName}</dd></div>
-                    <div><dt>Venue</dt><dd>{ticket.eventVenue}</dd></div>
-                    <div><dt>Start</dt><dd><time dateTime={ticket.eventStart}>{formatDate(ticket.eventStart, ticket.eventTimeZone)}</time></dd></div>
-                    <div><dt>End</dt><dd><time dateTime={ticket.eventEnd}>{formatDate(ticket.eventEnd, ticket.eventTimeZone)}</time></dd></div>
-                    <div><dt>Time zone</dt><dd>{ticket.eventTimeZone}</dd></div>
-                    <div><dt>Status</dt><dd>{ticket.status}</dd></div>
-                    <div><dt>Price</dt><dd>{ticket.price}</dd></div>
-                    <div><dt>Description</dt><dd>{ticket.description}</dd></div>
-                    <div><dt>Ticket ID</dt><dd>{ticket.id}</dd></div>
-                </dl>
-                <div className="ticket-qr-section">
-                    <img ref={imageRef} className="ticket-qr" alt="QR code for this ticket" onLoad={() => setImageError(false)} onError={() => setImageError(true)} />
+        <section style={{margin: '1rem'}}>
+            <h3>Ticket Details</h3>
+            <div style={{ border: '1px solid #ccc', padding: '1rem', width: '300px', height: '400px' }}>
+                <div >
+                    <h4>{ticket.eventName}</h4>
+                    <p>{ticket.eventVenue}</p>
+                    <time dateTime={ticket.eventStart}>{formatDate(ticket.eventStart, ticket.eventTimeZone)} - {formatDate(ticket.eventEnd, ticket.eventTimeZone)} {ticket.eventTimeZone}</time>
+                    <p>{ticket.price} USD</p>
+                </div>
+                <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
+                    <img ref={imageRef} alt="QR code for this ticket" onLoad={() => setImageError(false)} onError={() => setImageError(true)} />
                     {imageError && <p role="alert">Could not display the ticket QR code.</p>}
                 </div>
             </div>
-            <Link className="button button-secondary" to="/my-tickets">Back</Link>
+            <Link style={{ marginTop: '1rem', display: 'inline-block' }} to="/my-tickets">Back</Link>
         </section>
     );
 }

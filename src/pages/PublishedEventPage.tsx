@@ -29,16 +29,16 @@ export default function PublishedEventPage() {
 
   if(purchaseStatus) {
     return (
-      <section className="events container">
-        <h1>Ticket Purchased Successfully!</h1>
-        <Link className="button button-secondary" to="/events">Back to Events</Link>
+      <section style={{margin: '1rem'}}>
+        <h3>Ticket Purchased Successfully!</h3>
+        <Link to="/my-tickets">Go to My Tickets</Link>
       </section>
     );
   }
 
   return (
-    <section className="events container">
-      <h1>{event.name}</h1>
+    <section style={{ margin: '1rem' }}>
+      <h3>{event.name}</h3>
       <p><strong>Venue:</strong> {event.venue}</p>
       <p><strong>Start:</strong> <time dateTime={event.start}>{formatDate(event.start, event.timeZone)}</time></p>
       <p><strong>End:</strong> <time dateTime={event.end}>{formatDate(event.end, event.timeZone)}</time></p>

@@ -14,10 +14,10 @@ export function Button({ variant = 'primary', children, ...props }: ButtonProps)
 
 type ButtonLinkProps = {
   href: string
-  variant: 'primary' | 'secondary'
+  // variant: 'primary' | 'secondary'
   children: ReactNode
 }
 
-export function ButtonLink({ href, variant, children }: ButtonLinkProps) {
-  return <Link className={`button button-${variant}`} to={href}>{children}</Link>
+export function ButtonLink({ href, children }: ButtonLinkProps) {
+  return <Link to={href}>{children}</Link>
 }

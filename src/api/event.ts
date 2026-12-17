@@ -76,7 +76,7 @@ export async function createEventAction({ request }: ActionFunctionArgs) {
             end: formData.get("end") as string,
             timeZone: formData.get("timeZone") as string,
             venue: formData.get("venue") as string,
-            status: formData.get("status") as string,
+            status: "PUBLISHED",
             ticketTypes: ticketTypes.map(tt => ({
                 name: tt.name,
                 price: tt.price,
